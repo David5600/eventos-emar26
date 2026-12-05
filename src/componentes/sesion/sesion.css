@@ -1,0 +1,393 @@
+/* Panel lateral de sesión (no es una página): entra desde la derecha */
+.panel-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0);
+  visibility: hidden;
+  transition:
+    background 0.4s,
+    backdrop-filter 0.4s,
+    visibility 0s 0.5s;
+}
+.panel-fondo.abierto {
+  visibility: visible;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(7px);
+  transition:
+    background 0.4s,
+    backdrop-filter 0.4s;
+}
+.panel {
+  --c1: var(--rosa);
+  --c2: var(--celeste);
+  position: relative;
+  width: min(450px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 34px 30px 40px;
+  background:
+    radial-gradient(
+      500px 300px at 100% 0,
+      rgba(255, 43, 214, 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      500px 300px at 0 100%,
+      rgba(0, 240, 255, 0.14),
+      transparent 70%
+    ),
+    #08080d;
+  transform: translateX(105%);
+  transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1);
+  isolation: isolate;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  z-index: 5;
+  background: linear-gradient(
+    180deg,
+    var(--rosa),
+    var(--amarillo),
+    var(--verde),
+    var(--celeste),
+    var(--rosa)
+  );
+  background-size: 100% 300%;
+  animation: bajar-color 5s linear infinite;
+  box-shadow: 0 0 22px var(--rosa);
+}
+@keyframes bajar-color {
+  to {
+    background-position: 0 300%;
+  }
+}
+.panel-fondo.abierto .panel {
+  transform: none;
+}
+.panel-cabecera {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 22px;
+}
+.panel-cabecera .anillo-logo {
+  margin-bottom: 14px;
+  animation:
+    girar 5s linear infinite,
+    latido 3s ease-in-out infinite;
+}
+@keyframes latido {
+  50% {
+    transform: scale(1.06);
+  }
+}
+.panel-cabecera h2 {
+  font-size: 2rem;
+}
+.panel-motivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--amarillo);
+  background: rgba(255, 230, 0, 0.08);
+  color: var(--amarillo);
+  font-size: 0.88rem;
+}
+.panel .boton-cerrar {
+  top: 16px;
+  right: 16px;
+}
+
+.panel-tabs {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 5px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+}
+.panel-tabs button {
+  position: relative;
+  z-index: 1;
+  padding: 11px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  color: var(--suave);
+  transition: color 0.3s;
+}
+.panel-tabs button[aria-selected="true"] {
+  color: #fff;
+}
+.panel-tabs-pastilla {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--rosa), var(--morado));
+  box-shadow: 0 0 22px rgba(255, 43, 214, 0.65);
+  transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.panel-tabs.derecha .panel-tabs-pastilla {
+  transform: translateX(100%);
+  background: linear-gradient(135deg, var(--celeste), var(--morado));
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.6);
+}
+
+.panel-cuerpo {
+  position: relative;
+  z-index: 1;
+  animation: cuerpo-entra 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+@keyframes cuerpo-entra {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+.panel-form .campo {
+  margin-bottom: 16px;
+}
+.panel-texto {
+  color: var(--suave);
+  margin-bottom: 18px;
+}
+.panel-texto strong {
+  color: var(--amarillo);
+}
+.panel-pista {
+  color: var(--verde);
+  font-size: 0.85rem;
+  margin: -4px 0 14px;
+  display: block;
+}
+.enlace-olvide {
+  display: block;
+  margin: -2px 0 18px auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--celeste);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: text-shadow 0.25s;
+}
+.enlace-olvide:hover {
+  text-shadow: 0 0 12px var(--celeste);
+}
+.panel-cambio {
+  text-align: center;
+  margin-top: 22px;
+  color: var(--suave);
+  font-size: 0.93rem;
+}
+.panel-cambio button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rosa);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fuerza {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -6px 0 16px;
+}
+.fuerza div {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+}
+.fuerza i {
+  flex: 1;
+  height: 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  transition:
+    background 0.4s,
+    box-shadow 0.4s;
+}
+.fuerza-0 i.on,
+.fuerza-1 i.on {
+  background: var(--rosa);
+  box-shadow: 0 0 8px var(--rosa);
+}
+.fuerza-2 i.on {
+  background: var(--amarillo);
+  box-shadow: 0 0 8px var(--amarillo);
+}
+.fuerza-3 i.on,
+.fuerza-4 i.on {
+  background: var(--verde);
+  box-shadow: 0 0 8px var(--verde);
+}
+.fuerza small {
+  color: var(--suave);
+  min-width: 70px;
+  text-align: right;
+}
+
+.clave-temporal {
+  display: grid;
+  gap: 14px;
+}
+.clave-caja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 2px dashed var(--verde);
+  background: rgba(57, 255, 20, 0.07);
+  box-shadow: 0 0 28px rgba(57, 255, 20, 0.3);
+  animation: pop 0.5s;
+}
+.clave-caja code {
+  font-family: "Courier New", monospace;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--verde);
+  text-shadow: 0 0 12px var(--verde);
+}
+.clave-caja button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1.5px solid var(--verde);
+  background: none;
+  color: var(--verde);
+}
+.clave-caja button:hover {
+  background: var(--verde);
+  color: #000;
+}
+
+.perfil-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1.5px solid var(--rosa);
+  background: rgba(255, 43, 214, 0.08);
+  box-shadow: 0 0 24px rgba(255, 43, 214, 0.25);
+  margin-bottom: 26px;
+}
+.perfil-tarjeta strong {
+  display: block;
+  font-size: 1.2rem;
+  font-family: var(--fuente-titulo);
+}
+.perfil-tarjeta small {
+  color: var(--suave);
+  word-break: break-all;
+}
+.perfil-titulo {
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.perfil-titulo span {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  background: var(--celeste);
+  color: #000;
+  font-size: 0.8rem;
+  font-family: var(--fuente);
+  font-weight: 700;
+}
+.perfil-vacio {
+  text-align: center;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  color: var(--suave);
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  margin-bottom: 22px;
+}
+.lista-cotizaciones {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.lista-cotizaciones li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--linea);
+  background: rgba(255, 255, 255, 0.04);
+  animation: cuerpo-entra 0.4s both;
+}
+.lista-cotizaciones li div {
+  flex: 1;
+  min-width: 0;
+}
+.lista-cotizaciones strong,
+.lista-cotizaciones small {
+  display: block;
+}
+.lista-cotizaciones small {
+  color: var(--suave);
+  font-size: 0.8rem;
+}
+.lista-cotizaciones .cot-estado {
+  color: var(--verde);
+}
+.cot-icono {
+  font-size: 1.7rem;
+}
+.lista-cotizaciones button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 0;
+  background: none;
+  color: var(--suave);
+}
+.lista-cotizaciones button:hover {
+  color: var(--rosa);
+  background: rgba(255, 43, 214, 0.12);
+}
+.panel .fondo-fiesta {
+  z-index: 0;
+  opacity: 0.55;
+}
